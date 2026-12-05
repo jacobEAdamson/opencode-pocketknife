@@ -30,7 +30,7 @@ export const DEFAULT_APPLY_PATCH_OPTIONS: ApplyPatchOptions = {
   maxDiffChars: 12_000,
 };
 
-const DEFAULT_MODEL_MATCHES = ["deepseek.*v4"];
+const DEFAULT_MODEL_MATCHES = ["deepseek.*v4", "deepseek.*flash-latest"];
 const RESULT_STYLES: readonly ResultStyle[] = ["summary", "counts", "diff"];
 
 function record(value: unknown): Record<string, unknown> {

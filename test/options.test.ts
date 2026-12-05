@@ -5,7 +5,9 @@ describe("parseOptions", () => {
   it("uses the deepseek v4 default rule when no models are supplied", () => {
     const options = parseOptions({});
     expect(options.applyPatch).toEqual(DEFAULT_APPLY_PATCH_OPTIONS);
-    expect(options.models).toEqual([{ matches: ["deepseek.*v4"], enabled: true, applyPatch: {} }]);
+    expect(options.models).toEqual([
+      { matches: ["deepseek.*v4", "deepseek.*flash-latest"], enabled: true, applyPatch: {} },
+    ]);
     expect(options.excludeModels).toEqual([]);
   });
 

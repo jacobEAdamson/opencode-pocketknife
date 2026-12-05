@@ -5,7 +5,7 @@ export const DEFAULT_APPLY_PATCH_OPTIONS = {
     maxDiffLines: 200,
     maxDiffChars: 12_000,
 };
-const DEFAULT_MODEL_MATCHES = ["deepseek.*v4"];
+const DEFAULT_MODEL_MATCHES = ["deepseek.*v4", "deepseek.*flash-latest"];
 const RESULT_STYLES = ["summary", "counts", "diff"];
 function record(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value)

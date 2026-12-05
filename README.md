@@ -48,7 +48,7 @@ Build first with `npm run build`.
 
 ## Defaults
 
-- Only models matching the regex `deepseek.*v4` receive `pk_apply_patch` by default.
+- Only models matching `deepseek.*v4` or `deepseek.*flash-latest` receive `pk_apply_patch` by default.
 - Models that receive it lose native `patch`, `apply_patch`, `edit`, and
   `write` for that request.
 - Other models keep their native editing tools.
@@ -57,15 +57,15 @@ Build first with `npm run build`.
 
 ## Options
 
-| Option                        | Type                              | Default                                     | Meaning                                    |
-| ----------------------------- | --------------------------------- | ------------------------------------------- | ------------------------------------------ |
-| `models`                      | `ModelRule[]`                     | one rule matching `deepseek.*v4`            | Ordered model rules                        |
-| `excludeModels`               | `string[]`                        | `[]`                                        | Regex deny list                            |
-| `applyPatch.hideNative`       | `string[]`                        | `["patch", "apply_patch", "edit", "write"]` | Native tools hidden for matching models    |
-| `applyPatch.resultStyle`      | `"summary" \| "counts" \| "diff"` | `"diff"`                                    | Success text format                        |
-| `applyPatch.allowOutsideRoot` | `boolean`                         | `false`                                     | Permit paths outside the session directory |
-| `applyPatch.maxDiffLines`     | positive integer                  | `200`                                       | Maximum diff body lines                    |
-| `applyPatch.maxDiffChars`     | positive integer                  | `12000`                                     | Maximum diff characters                    |
+| Option                        | Type                              | Default                                                      | Meaning                                    |
+| ----------------------------- | --------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| `models`                      | `ModelRule[]`                     | one rule matching `deepseek.*v4` or `deepseek.*flash-latest` | Ordered model rules                        |
+| `excludeModels`               | `string[]`                        | `[]`                                                         | Regex deny list                            |
+| `applyPatch.hideNative`       | `string[]`                        | `["patch", "apply_patch", "edit", "write"]`                  | Native tools hidden for matching models    |
+| `applyPatch.resultStyle`      | `"summary" \| "counts" \| "diff"` | `"diff"`                                                     | Success text format                        |
+| `applyPatch.allowOutsideRoot` | `boolean`                         | `false`                                                      | Permit paths outside the session directory |
+| `applyPatch.maxDiffLines`     | positive integer                  | `200`                                                        | Maximum diff body lines                    |
+| `applyPatch.maxDiffChars`     | positive integer                  | `12000`                                                      | Maximum diff characters                    |
 
 `matches` and `excludeModels` values are case-insensitive regular expressions.
 See [docs/configuration.md](docs/configuration.md) for rule precedence and

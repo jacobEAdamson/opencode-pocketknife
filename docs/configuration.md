@@ -229,7 +229,7 @@ The old flat allow list still works:
       "package": "opencode-pocketknife",
       "options": {
         "applyPatch": {
-          "models": ["deepseek.*v4"],
+          "models": ["deepseek.*v4", "deepseek.*flash-latest"],
           "excludeModels": ["deepseek-v3"],
           "resultStyle": "diff",
         },

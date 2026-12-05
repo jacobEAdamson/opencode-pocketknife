@@ -48,7 +48,8 @@ This directory defines the supported contract:
 }
 ```
 
-The default model rule is the case-insensitive regex `deepseek.*v4`.
+The default model rule matches the case-insensitive regexes `deepseek.*v4` and
+`deepseek.*flash-latest`.
 
 ## Tool summary
 

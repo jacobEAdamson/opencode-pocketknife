@@ -22,7 +22,7 @@ describe("regexMatches", () => {
 });
 
 describe("resolveModelOptions", () => {
-  it("enables the default deepseek v4 family only", () => {
+  it("enables the default deepseek v4 and flash-latest families", () => {
     const options = parseOptions({});
     expect(resolveModelOptions(deepseek, options)).toEqual({
       hideNative: ["patch", "apply_patch", "edit", "write"],
@@ -31,6 +31,12 @@ describe("resolveModelOptions", () => {
       maxDiffLines: 200,
       maxDiffChars: 12_000,
     });
+    expect(
+      resolveModelOptions(
+        { providerID: "openrouter", id: "~deepseek/deepseek-flash-latest" },
+        options,
+      ),
+    ).toMatchObject({ resultStyle: "diff" });
     expect(
       resolveModelOptions({ providerID: "openrouter", id: "deepseek/deepseek-v3" }, options),
     ).toBeUndefined();
