@@ -1,0 +1,73 @@
+{
+  "name": "opencode-pocketknife",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that exposes pocketknife tools, starting with model-gated pk_apply_patch.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jacob E. Adamson",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacobEAdamson/opencode-pocketknife.git"
+  },
+  "homepage": "https://github.com/jacobEAdamson/opencode-pocketknife#readme",
+  "bugs": {
+    "url": "https://github.com/jacobEAdamson/opencode-pocketknife/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "apply-patch",
+    "patch"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "ci": "bash bin/ci.sh",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.4.5",
+    "diff": "^9.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
