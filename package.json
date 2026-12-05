@@ -41,7 +41,8 @@
     "patch"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.js --external:@opencode/plugin --sourcemap",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -49,7 +50,7 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "ci": "bash bin/ci.sh",
-    "prepare": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "prepack": "npm run build"
   },
   "dependencies": {
@@ -60,6 +61,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "prettier": "^3.10.2",
